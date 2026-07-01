@@ -1,0 +1,151 @@
+<<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdades & Mentiras - Animais Brasileiros</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f5132, #228b22);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 2.8rem; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.3rem; opacity: 0.9; }
+        
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            perspective: 1000px;
+            height: 420px;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1a3c2e;
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #228b22, #0f5132);
+            transform: rotateY(180deg);
+        }
+        
+        .animal-name { font-size: 1.8rem; margin-bottom: 15px; font-weight: 600; }
+        .statement { font-size: 1.25rem; line-height: 1.4; margin: 20px 0; }
+        .result { font-size: 2rem; font-weight: 600; margin: 15px 0; }
+        .true { color: #00ff88; }
+        .false { color: #ff4444; }
+        
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            background: white;
+            color: #1a3c2e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        
+        button:hover { transform: scale(1.05); background: #ffd700; }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐆 Verdades & Mentiras</h1>
+            <p class="subtitle">Animais Selvagens Brasileiros</p>
+            <p><strong>Clique nas cartas para revelar!</strong></p>
+        </header>
+        
+        <div class="cards-grid" id="cardsContainer"></div>
+        
+        <footer>
+            Projeto Educativo • Fauna Brasileira • 2026
+        </footer>
+    </div>
+
+    <script>
+        const cardsData = [
+            { animal: "Onça-pintada", statement: "A onça-pintada tem a mordida mais forte entre todos os felinos.", isTrue: true, explanation: "Verdade! Ela tem a mordida mais poderosa proporcionalmente ao tamanho." },
+            { animal: "Onça-pintada", statement: "Onças atacam humanos com frequência.", isTrue: false, explanation: "Mentira. Ataques são raros e geralmente por defesa." },
+            { animal: "Sucuri", statement: "Sucuris podem ter mais de 10 metros.", isTrue: false, explanation: "Mentira. O tamanho real fica entre 5 e 9 metros." },
+            { animal: "Sucuri", statement: "Sucuris correm atrás de pessoas para comer.", isTrue: false, explanation: "Mentira. Elas são lentas em terra e evitam humanos." },
+            { animal: "Capivara", statement: "A capivara é o maior roedor do mundo.", isTrue: true, explanation: "Verdade! Pode pesar mais de 60 kg." },
+            { animal: "Piranha", statement: "Piranhas devoram humanos em cardumes.", isTrue: false, explanation: "Mentira. São exageros de filmes." },
+            { animal: "Tamanduá-bandeira", statement: "Tamanduás não têm dentes.", isTrue: true, explanation: "Verdade. Usam a língua longa para comer formigas." },
+            { animal: "Onça-pintada", statement: "Onças são excelentes nadadoras.", isTrue: true, explanation: "Verdade! Caçam jacarés e peixes dentro da água." }
+        ];
+
+        function createCard(card) {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="animal-name">${card.animal}</div>
+                        <div class="statement">${card.statement}</div>
+                        <small>Clique para virar →</small>
+                    </div>
+                    <div class="card-back">
+                        <div class="result ${card.isTrue ? 'true' : 'false'}">
+                            ${card.isTrue ? '✅ VERDADE' : '❌ MENTIRA'}
+                        </div>
+                        <div style="margin:15px 0; line-height:1.5;">${card.explanation}</div>
+                        <button onclick="event.stopImmediatePropagation(); this.closest('.card').classList.remove('flipped')">Virar Novamente</button>
+                    </div>
+                </div>
+            `;
+            div.addEventListener('click', () => div.classList.toggle('flipped'));
+            return div;
+        }
+
+        document.getElementById('cardsContainer').append(...cardsData.map(createCard));
+    </script>
+</body>
+</html>
